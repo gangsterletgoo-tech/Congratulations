@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Congraz WA</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:'Segoe UI',Tahoma,sans-serif;
+    background:linear-gradient(135deg,#ffdee9,#b5fffc);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:hidden;
+}
+
+/* ===== START SCREEN ===== */
+.start-screen{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#ffdee9,#b5fffc);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.start-btn{
+    padding:18px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:20px;
+    background:#ff5e78;
+    color:#fff;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+    cursor:pointer;
+}
+
+/* ===== CARD ===== */
+.card{
+    background:#fff;
+    width:100%;
+    max-width:420px;
+    padding:30px 25px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+    text-align:center;
+    position:relative;
+    z-index:2;
+    transition:.2s;
+}
+
+h1{color:#ff5e78;font-size:2.2rem}
+h2{color:#333;font-size:1.4rem}
+p{color:#555;line-height:1.7}
+
+.next-btn{
+    width:100%;
+    margin-top:32px;
+    padding:14px;
+    border:none;
+    border-radius:16px;
+    background:linear-gradient(135deg,#6bcfff,#4db8ff);
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.next-btn:active{transform:scale(1.05)}
+
+/* ===== CONFETTI ===== */
+.confetti{
+    position:fixed;
+    top:-10px;
+    width:10px;
+    height:14px;
+    animation:fall linear infinite;
+    pointer-events:none;
+    z-index:1;
+}
+
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div class="start-screen" id="startScreen">
+    <button class="start-btn" onclick="startApp()">🎉 พร้อมแล้ว กดเลย ๆๆๆ </button>
+</div>
+
+<div class="card" id="card">
+    <h1 id="title">🎉 Congratulation 🎉</h1>
+    <h2 id="subtitle">โชคดีกับเส้นทางข้างหน้า</h2>
+    <p id="message">
+        ขอแสดงความยินดีกับทุกคน 💐<br>
+        ที่ก้าวผ่านช่วงเวลาสำคัญของชีวิต
+    </p>
+    <button class="next-btn" onclick="nextPage()">NEXT ➡️</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ===== START MUSIC ===== */
+function startApp(){
+    const music=document.getElementById("bgMusic");
+    music.volume=0.6;
+    music.play();
+    document.getElementById("startScreen").style.display="none";
+}
+
+/* ===== CARD POP ===== */
+const card=document.getElementById("card");
+card.addEventListener("touchstart",()=>card.style.transform="scale(1.06)");
+card.addEventListener("touchend",()=>card.style.transform="scale(1)");
+
+/* ===== CONTENT ===== */
+let page=0;
+const titles=[
+    "🎉 Congratulation 🎉",
+    "605 THE BEST!!",
+    "ทุกคนเก่งมากก",
+    "ขอให้โชคดี 💖"
+];
+const subtitles=[
+    "โชคดีกับเส้นทางข้างหน้า",
+    "สู้ต่อไปนะ",
+    "อนาคตสดใสแน่นอน",
+    ""
+];
+const messages=[
+    "ขอแสดงความยินดีกับทุกคน 💐<br>ที่ก้าวผ่านช่วงเวลาสำคัญ",
+    "ขอให้ทุกคนก้าวต่อไปอย่างมั่นใจ ✨",
+    "ไม่ว่าวันเวลาจะผ่านไป มิตรภาพจะอยู่เสมอ 🌈",
+    "จากใจ กล้า 605 💖"
+];
+
+function nextPage(){
+    page=(page+1)%titles.length;
+    title.innerHTML=titles[page];
+    subtitle.innerHTML=subtitles[page];
+    message.innerHTML=messages[page];
+}
+
+/* ===== CONFETTI ===== */
+const colors=['#ff5e78','#ffd93d','#6bcfff','#7CFFB2','#c77dff'];
+for(let i=0;i<40;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration=3+Math.random()*3+"s";
+    document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>
